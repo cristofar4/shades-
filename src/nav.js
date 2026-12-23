@@ -188,7 +188,7 @@ export function travel(id) {
   el.classList.add('is-cover')
   P.word.textContent = WORDS[id]
   const c = pose('cover'), T = TINTS[id]
-  gsap.killTweensOf(S)
+  gsap.killTweensOf(S); gsap.killTweensOf(P.links, 'autoAlpha,opacity,visibility')      // the bar may still be unfolding from the click itself
   const big = clamp(Math.min(vw, vh) / 620, .62, 1.5), type = Math.min(vw * .27, vh * .46)
   const brow = Math.min(vh * .44, vh * .94 - type - big * 84)                          // eyes sit just above the word
   P.eye.forEach((g, i) => g.setAttribute('transform', `translate(${vw * (i ? .75 : .25)} ${brow}) scale(${big})`))

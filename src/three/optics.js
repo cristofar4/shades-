@@ -4,6 +4,7 @@ import {
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import model from './shades.glb?inline'          // packed into this file, because some hosts refuse to serve .glb
 
 /*
  * The take-apart. One pair of glasses and six real sheets of "lens" that slide out of the
@@ -93,7 +94,7 @@ export async function createOptics(canvas, { tint = '#1b1412', dprCap = 2 } = {}
   const back = new DirectionalLight('#ff4a30', 2.2); back.position.set(8, 3, -10); scene.add(back)
 
   const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder)
-  const gltf = await loader.loadAsync('./models/shades.glb')
+  const gltf = await loader.parseAsync(Uint8Array.from(atob(model.slice(model.indexOf(',') + 1)), c => c.charCodeAt(0)).buffer, '')
   const root = new Group(), rig = new Group(), glasses = gltf.scene
   rig.add(glasses); root.add(rig); scene.add(root)
   const find = n => glasses.getObjectByName(n)
