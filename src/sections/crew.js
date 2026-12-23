@@ -18,7 +18,7 @@ export function initCrew({ quick }) {
     <div class="mate__pic"><img class="squint" src="./img/crew-${c.id}-squint.webp" alt="${c.alt}, squinting" loading="lazy" width="680" height="777"><img class="cool" src="./img/crew-${c.id}-cool.webp" alt="" loading="lazy" width="680" height="777"><img class="specs" src="./img/crew-${c.id}-shades.webp" alt="" loading="lazy" width="680" height="777"></div>
     <div class="mate__txt"><h3>${c.face}</h3><p>${c.rule}</p></div>
     <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Shades on, ${c.face.toLowerCase()}"><i></i></button>
-    <button class="mate__go" type="button" data-quick="${c.is}" aria-label="See the ${byId(c.is).name}"><span>See </span>${byId(c.is).name}</button></article>`).join('')
+    <button class="mate__go" type="button" data-quick="${c.is}" aria-label="See ${byId(c.is).name}"><span>See </span>${byId(c.is).name}</button></article>`).join('')
     + '<i class="joint j1" data-m="sage"></i><i class="joint j2" data-m="lilac"></i>')
 
   const mates = $$('.mate', stage).map((el, i) => ({ el, c: CREW[i], on: false, dw: 0, dh: 0 })), joints = $$('.joint', stage).map(el => ({ el, k: 0 }))

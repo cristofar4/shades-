@@ -1,6 +1,6 @@
 # Tinto
 
-A one-page shop for sunglasses. The navbar is a pair of glasses, the hero is a collage of melted panels with a man crouching on it, and each section pours into the next.
+A one-page shop for sunglasses. The navbar is a pair of glasses, the hero is a collage of melted panels with someone crouching on it, and each section pours into the next.
 
 Tinto is a placeholder name. Checkout and email sign-up are demos: nothing is charged, sent or stored, apart from the bag, likes and tint, which are kept in the visitor's own browser.
 

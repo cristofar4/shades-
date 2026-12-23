@@ -2,7 +2,7 @@
 
 ## Photographs
 
-All photographs are from [Unsplash](https://unsplash.com/license), whose licence allows free commercial use. They were cut out, cropped and colour-matched, and brand marks and a number plate were removed.
+All photographs are from [Unsplash](https://unsplash.com/license), whose licence allows free commercial use. They were cut out, cropped and colour-matched, the sky in one was deepened, and brand marks and a number plate were removed.
 
 The product photos show frames made by other companies. They are fine for a demo, but replace them with your own before selling. The people in the pictures have not endorsed anything.
 

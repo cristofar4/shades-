@@ -6,7 +6,7 @@ import { play } from '../lib/sound.js'
 /* A big wheel of photographs that only ever shows its top. Scroll, drag, flick, arrow or click it round. */
 export function initWorn({ quick }) {
   const sec = $('#worn'), wheel = $('#wheel'), ul = $('ul', wheel), cap = $('.wheel__cap', sec), n = WORN.length
-  ul.innerHTML = WORN.map((w, i) => `<li data-i="${i}"><button type="button" aria-label="${w.alt}. Looks like the ${byId(w.is).name}"><img src="./img/w-${w.id}.webp" alt="" loading="lazy" width="660" height="880" draggable="false"><span class="bubble" style="left:${w.tag[0]}%;top:${w.tag[1]}%"><b>${byId(w.is).name}</b> in ${w.tint.toLowerCase()}</span></button></li>`).join('')
+  ul.innerHTML = WORN.map((w, i) => `<li data-i="${i}"><button type="button" aria-label="${w.alt}. ${byId(w.is).name} in ${w.tint.toLowerCase()}"><img src="./img/w-${w.id}.webp" alt="" loading="lazy" width="660" height="880" draggable="false"><span class="bubble" style="left:${w.tag[0]}%;top:${w.tag[1]}%"><b>${byId(w.is).name}</b> in ${w.tint.toLowerCase()}</span></button></li>`).join('')
   const li = $$('li', ul)
   let W = 0, cw = 0, R = 0, step = 0, a = 0, v = 0, goal = null, drag = null, live = false, mid = -1, base = 0
   function size() {
@@ -17,7 +17,7 @@ export function initWorn({ quick }) {
   function put(force) {
     const full = n * step
     li.forEach((el, i) => {
-      const t = wrap(i * step + a, full), x = W / 2 + Math.sin(t) * R, y = R - Math.cos(t) * R, far = Math.abs(t) > step * 3.2
+      const t = wrap(i * step + a, full), x = W / 2 + Math.sin(t) * R, y = R - Math.cos(t) * R, far = Math.abs(t) > step * 3.2 && !el.contains(document.activeElement)   // hiding a focused photo would drop the keyboard user
       if (el.hidden !== far) el.hidden = far
       if (!far || force) { el.style.transform = `translate(${(x - cw / 2).toFixed(1)}px, ${(y + 24).toFixed(1)}px) rotate(${t.toFixed(4)}rad)`; el.style.zIndex = 50 - Math.round(Math.abs(t / step) * 4) }
     })

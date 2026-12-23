@@ -32,7 +32,7 @@ export function initShop({ quick, add }) {
 
   grid.innerHTML = PRODUCTS.map(p => `<li class="tile" data-id="${p.id}" style="--ground:${p.ground};--on:${p.ink}">
     <div class="tile__pour"><img class="tile__scene" data-src="./img/s-${p.id}.webp" alt="" draggable="false"><img class="tile__cut" src="./img/p-${p.id}.webp" alt="${p.name}, ${p.kind.toLowerCase()} shades" loading="lazy" width="860" height="860" draggable="false"></div>
-    <button class="tile__open" type="button" aria-label="${p.name}, ${p.kind}, ${money(p.price)}. Take a closer look"><b>${p.name}</b><span>${p.kind}</span><em>${money(p.price)}</em></button>
+    <button class="tile__open" type="button"><b>${p.name}</b> <span>${p.kind}</span> <em>${money(p.price)}</em> <i class="vh">Take a closer look</i></button>
     <button class="tile__add" type="button" aria-label="Add ${p.name} to your bag"><svg class="ic"><use href="#i-plus"/></svg><i></i></button></li>`).join('')
   $$('.tile', grid).forEach(el => { tiles[el.dataset.id] = { el, pour: $('.tile__pour', el), cut: $('.tile__cut', el), k: calm ? 1 : 0, n: 0, w: 0, h: 0 } })
 

@@ -8,6 +8,7 @@ import { play } from '../lib/sound.js'
  * FRAME is the rendered front in its own pixels; the two lens outlines are the ones it was modelled from.
  */
 const FRAME = { w: 1900, h: 620, cy: 310, cx: 950, dx: 303.5, k: 87.96 }
+const FACE = { x: .505, y: .327, w: 1900, h: 1580 }        // where the face is in the photo, and how big the photo is
 const LENS = (() => {                                     // right lens, model units, centre at 0,0
   const w = 4.9, h = 4.4, n = 2.8, taper = .09, pts = []
   for (let i = 0; i < 64; i++) {
@@ -20,7 +21,7 @@ const LENS = (() => {                                     // right lens, model u
 
 export function initView() {
   const sec = $('#view'), stage = $('.view__stage', sec), frame = $('.view__frame', sec), sharp = $('.view__sharp', sec), hint = $('.view__hint', sec), pics = [$('.view__soft', sec), $('.view__sharp img', sec)]
-  let W = 0, H = 0, fw = 0, held = false, on = false, live = false
+  let W = 0, H = 0, fw = 0, held = false, on = false, live = false, face = { x: 0, y: 0 }
   const at = { x: .5, y: .5, r: 0 }, to = { x: .5, y: .5 }, pan = { y: 0 }
   let last = ''
 
@@ -31,6 +32,8 @@ export function initView() {
   function size() {
     W = stage.clientWidth; H = stage.clientHeight; fw = W < 700 ? W * 1.46 : Math.min(W * .98, H * 1.75)
     frame.style.width = fw + 'px'; frame.style.height = fw * FRAME.h / FRAME.w + 'px'; last = ''
+    const w = pics[1].offsetWidth, h = pics[1].offsetHeight, s = Math.max(w / FACE.w, h / FACE.h)      // same sums as object-fit: cover at 53% 30%
+    face = { x: (w - FACE.w * s) * .53 + FACE.x * FACE.w * s, y: (h - FACE.h * s) * .3 + FACE.y * FACE.h * s }
   }
   const hole = (x, y, m, s, r) => {
     const c = Math.cos(r), q = Math.sin(r)
@@ -48,8 +51,9 @@ export function initView() {
     if (!live) return
     const b = sec.getBoundingClientRect(), t = clamp(-b.top / Math.max(1, b.height - H)), into = clamp((H - b.top) / H)
     pan.y = calm ? 0 : -Math.max(0, pics[1].offsetHeight - H) * .5 * smooth(t)          // starts at 0 so the pour above lines up with the sky
-    if (!held && !on) {                                   // nobody is touching them: they slide up her nose as you scroll
-      to.x = lerp(W < 700 ? .5 : .62, .5, smooth(span(into, .4, 1))); to.y = calm ? .42 : lerp(1.05, W < 700 ? .4 : .42, smooth(span(into, .35, 1))) + t * .06
+    if (!held && !on) {                                   // nobody is touching them: scrolling passes one lens over the face, then the other
+      const d = FRAME.dx * fw / FRAME.w, up = calm ? 1 : smooth(span(into, .35, 1)), side = calm ? -1 : lerp(-1, 1, smooth(span(t, .2, .85)))
+      to.x = lerp(.62, (face.x + side * d) / W, up); to.y = lerp(1.05, clamp((face.y + pan.y) / H, (78 + fw * .145) / H, .7), up)
     }
     const k = calm ? 1 : held ? .34 : .13, vx = (to.x - at.x) * k
     at.x += vx; at.y += (to.y - at.y) * k

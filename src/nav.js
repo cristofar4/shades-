@@ -267,7 +267,7 @@ function magnify() {
 
 export function setBag(count) {
   P.count.textContent = count
-  P.bag.setAttribute('aria-label', `Open bag, ${count} ${count === 1 ? 'pair' : 'pairs'}`)
+  P.bag.setAttribute('aria-label', `Bag ${count} ${count === 1 ? 'pair' : 'pairs'}`)
   P.bag.classList.toggle('has', count > 0)
 }
 export const bagSpot = () => { const b = P.count.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 } }

@@ -12,26 +12,27 @@ import { play, setSound, soundOn } from '../lib/sound.js'
 export const LOOKS = [
   { id: 'leo', name: 'Leo', product: 'overhang', free: true, src: [2400, 3601], box: [396, 672, 1861, 2867], cut: [828, 1240],
     at: { wide: [304, 54, 383], mid: [140, 128, 280], narrow: [78, 138, 280] },
-    alt: 'A man in a black leather jacket and black flat-top shades crouches down low, one hand on the ground',
+    alt: 'Leo crouches down low in a black leather jacket and black flat-top shades, one hand on the ground',
     quote: 'The sun was loud, so we turned it down.', eye: { x: 520, y: 225, w: 80, h: 68, r: 0 },
     panes: [[382, 200, 400, 193, 425, 191, 445, 196, 458, 207, 457, 222, 447, 243, 430, 256, 415, 260, 398, 256, 386, 242, 379, 222], [480, 212, 484, 202, 497, 194, 520, 191, 540, 193, 555, 202, 560, 216, 557, 234, 545, 249, 527, 259, 510, 254, 495, 243, 484, 226]] },
   { id: 'mara', name: 'Mara', product: 'trellis', src: [2000, 3000], box: [0, 741, 2000, 3000], cut: [1098, 1240],
     at: { wide: [204, 234, 612], mid: [126, 168, 340], narrow: [60, 188, 320] },
-    alt: 'A woman in round gold-rimmed shades laughs and throws two peace signs at the camera',
+    alt: 'Mara laughs in round gold-rimmed shades and throws two peace signs at the camera',
     quote: 'Squinting is not a personality.', eye: { x: 742, y: 282, w: 92, h: 106, r: 24 },
     panes: [[560, 175, 566, 150, 580, 137, 600, 133, 625, 137, 650, 157, 666, 180, 670, 200, 662, 218, 645, 230, 620, 232, 595, 222, 574, 203], [690, 262, 700, 240, 718, 230, 742, 232, 765, 245, 785, 266, 795, 290, 790, 312, 775, 330, 755, 336, 730, 328, 708, 310, 694, 288]] },
   { id: 'nia', name: 'Nia', product: 'parasol', src: [2000, 2000], box: [436, 203, 1599, 2000], cut: [803, 1240],
     at: { wide: [336, 126, 404], mid: [150, 118, 284], narrow: [108, 148, 260] },
-    alt: 'A woman with big curls, a denim jacket and round gold shades grins off to the side',
+    alt: 'Nia, with big curls, a denim jacket and round gold shades, grins off to the side',
     quote: 'Nobody can tell you just woke up.', eye: { x: 390, y: 275, w: 84, h: 84, r: 4 },
     panes: [[236, 262, 245, 245, 262, 237, 283, 236, 303, 243, 315, 258, 318, 278, 312, 298, 298, 312, 278, 319, 258, 314, 242, 299, 235, 280], [348, 262, 358, 245, 376, 235, 398, 233, 415, 237, 428, 252, 432, 275, 426, 297, 412, 312, 392, 318, 371, 312, 355, 297, 347, 280]] },
   { id: 'theo', name: 'Theo', product: 'parasol', src: [2000, 2347], box: [64, 186, 1676, 2347], cut: [925, 1240],
     at: { wide: [334, 126, 440], mid: [144, 118, 304], narrow: [106, 136, 300] },
-    alt: 'A man in a brown leather jacket and gold wire shades looks over his shoulder',
+    alt: 'Theo looks back over one shoulder in a brown leather jacket and gold wire shades',
     quote: 'Indoors counts too.', eye: { x: 524, y: 216, w: 70, h: 78, r: 0 },
     panes: [[377, 197, 384, 180, 402, 171, 424, 169, 443, 178, 453, 194, 453, 215, 446, 235, 430, 248, 410, 251, 392, 244, 381, 225], [489, 200, 496, 184, 512, 178, 532, 178, 548, 187, 559, 201, 558, 222, 548, 243, 531, 254, 514, 255, 499, 246, 490, 228]] }
 ]
 
+const PANE = { overhang: [481, 439, 222, 212], trellis: [544, 571, 186, 185], parasol: [473, 434, 208, 206] }       // the front lens in each 860 px product shot: middle, width, height
 const BOARD = { wide: 1392, mid: 720, narrow: 366 }
 const ROUND = { wide: [64, 46, 46, 38], mid: [38, 27, 30, 22], narrow: [36, 26, 30, 24] }   // outside, inside, card, photo
 
@@ -280,8 +281,9 @@ export function portalSpot() {
   void s; void z
   if (bp === 'narrow') {
     const c = $('.now', stage), i = $('.now__img', stage)
-    const x = c.offsetLeft + i.offsetLeft + i.offsetWidth / 2, y = c.offsetTop + i.offsetTop + i.offsetHeight / 2, w = i.offsetWidth * .92
-    return { x: sx + x + w * .2, y: sy + y + w * .02, w: w * .3, h: w * .26, r: 0, lx: x + w * .2, ly: y + w * .02 }
+    const [px, py, pw, ph] = PANE[look.product], k = i.offsetWidth * .92 / 860
+    const lx = c.offsetLeft + i.offsetLeft + i.offsetWidth / 2 + (px - 430) * k, ly = c.offsetTop + i.offsetTop + i.offsetHeight / 2 + (py - 430) * k
+    return { x: sx + lx, y: sy + ly, w: pw * k, h: ph * k, r: 0, lx, ly }
   }
   const b = figs[look.id].box, e = look.eye
   const lx = b.x + e.x * b.k, ly = b.y + e.y * b.k

@@ -135,13 +135,14 @@ export async function createOptics(canvas, { tint = '#1b1412', dprCap = 2 } = {}
   const water = new MeshPhysicalMaterial({ color: '#fff', roughness: .02, transparent: true, opacity: .5, clearcoat: 1, envMapIntensity: 3, depthWrite: false })
   const drops = [[-1.1, .7, .2], [.5, -.35, .3], [1.35, .85, .14], [-.4, -1.1, .13]].map(([x, y, r]) => { const d = new Mesh(new SphereGeometry(r, 24, 18), water); d.position.set(x, y, .04 - (x * x + y * y) / (2 * BEND)); d.scale.z = .55; d.renderOrder = 30; sheets[1].g.add(d); return d })
 
-  let w = 1, h = 1, dirty = true, raf = 0, live = false, last = 0
+  let w = 1, h = 1, dirty = true, raf = 0, live = false, last = 0, soft = 1, seen = 0, spent = 0
   const T = { ry: 0, rx: 0, rz: 0, x: 0, y: 0, z: 0, s: 1, open: 0, gap: 1.5, at: -1, fold: 0, dim: 0 }
   const C = { ...T, ry: -.5 }
 
   function size() {
     w = canvas.clientWidth; h = canvas.clientHeight; if (!w || !h) return
-    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, dprCap)); renderer.setSize(w, h, false)
+    const dpr = Math.min(devicePixelRatio || 1, dprCap)
+    renderer.setPixelRatio(Math.max(Math.min(1, dpr), dpr * soft)); renderer.setSize(w, h, false)
     cam.aspect = w / h; cam.position.set(0, 0, 60); cam.updateProjectionMatrix(); dirty = true
   }
   /** world units visible at the middle of the scene */
@@ -171,12 +172,14 @@ export async function createOptics(canvas, { tint = '#1b1412', dprCap = 2 } = {}
   }
   function frame(t) {
     raf = live ? requestAnimationFrame(frame) : 0
-    const dt = Math.min(.05, (t - last) / 1000 || .016); last = t
+    const gap = last ? t - last : 0, dt = Math.min(.05, gap / 1000 || .016); last = t
     const k = 1 - Math.exp(-dt * 8.5)
     let move = 0
     for (const a in T) { const d = (T[a] ?? 0) - (C[a] ?? 0); if (Math.abs(d) > 1e-4) { C[a] = (C[a] ?? 0) + d * k; move = 1 } else C[a] = T[a] ?? 0 }
     if (!move && !dirty) return
     dirty = false; apply(); renderer.render(scene, cam)
+    // a phone that cannot keep up gets a slightly softer picture instead of a slower one
+    if (gap > 4 && gap < 250 && soft > .5) { spent += gap; if (++seen === 24) { if (spent / seen > 27) { soft *= .8; size() } seen = spent = 0 } }
   }
   size()
   return {

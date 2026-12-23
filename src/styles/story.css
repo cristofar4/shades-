@@ -1,5 +1,5 @@
 /* ---- out of focus until you hold the shades up ---- */
-.view { position: relative; z-index: 3; height: 190svh; background: #6b9bd0; }
+.view { position: relative; z-index: 3; height: 190svh; background: #4583c0; }
 .view__stage { --focus: #fff; position: sticky; top: 0; height: 100svh; overflow: hidden; cursor: none; }
 @media (hover: none) { .view__stage { cursor: auto; } }
 .view__soft, .view__sharp img { position: absolute; left: 0; top: 0; width: 100%; height: auto; min-height: 118%; object-fit: cover; object-position: 53% 30%; }
@@ -8,6 +8,7 @@
 .view__tint { position: absolute; inset: 0; background: var(--tint); mix-blend-mode: multiply; opacity: .5; transition: opacity .4s; }
 .is-clear .view__tint { opacity: 0; }
 .view__words { position: absolute; inset: 0; pointer-events: none; color: #fff; font-size: clamp(72px, min(15.500vw, 27vh), 270px); line-height: .84; }
+.view__words::before { content: ''; position: absolute; inset: auto 0 0; height: 52%; background: linear-gradient(to top, rgba(9, 38, 84, .72), rgba(9, 38, 84, .4) 42%, rgba(9, 38, 84, 0)); }
 .view__words span { position: absolute; display: block; }
 .view__words span:nth-of-type(1) { left: calc(var(--gut) * .8); top: 13vh; }
 .view__words span:nth-of-type(2) { right: calc(var(--gut) * .9); top: 42vh; }
@@ -29,6 +30,12 @@
   .view__words span:nth-of-type(1) { top: 12vh; } .view__words span:nth-of-type(2) { top: 62vh; right: auto; left: 14px; } .view__words span:nth-of-type(3) { left: auto; right: 16px; bottom: auto; top: calc(62vh + 20vw); }
 }
 @media (max-width: 899px) and (min-width: 600px) { .view__words span:nth-of-type(2) { top: 56vh; } .view__words span:nth-of-type(3) { top: calc(56vh + 120px); } }
+@media (max-height: 520px) and (min-width: 560px) {
+  .view__words { font-size: 27vh; }
+  .view__words span:nth-of-type(1) { left: var(--gut); top: 21vh; } .view__words span:nth-of-type(2) { left: auto; right: var(--gut); top: 45vh; } .view__words span:nth-of-type(3) { left: 9vw; right: auto; top: auto; bottom: 7vh; }
+  .view__tints { left: auto; right: var(--gut); bottom: 5vh; translate: none; }
+  .view__hint { display: none; }
+}
 
 /* ---- the wheel ---- */
 .worn { --focus: var(--ivory); position: relative; z-index: 3; padding: clamp(110px, 12vw, 180px) 0 clamp(120px, 16vw, 250px); background: var(--brown); color: var(--ivory); }
@@ -36,12 +43,13 @@
 .wheel { position: relative; margin-top: clamp(14px, 2.500vw, 40px); overflow-x: clip; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
 .wheel.drag { cursor: grabbing; }
 .wheel li { position: absolute; left: 0; top: 0; width: var(--cw); aspect-ratio: 3 / 4; }
-.wheel button { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .6s cubic-bezier(.16, 1.02, .24, 1); cursor: inherit; }
+.wheel button { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: calc(var(--cw) * .13); transition: transform .6s cubic-bezier(.16, 1.02, .24, 1); cursor: inherit; }
 .wheel img { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--cw) * .13); background: var(--brown-d); }
 .bubble { position: absolute; padding: .62em 1.05em .66em; border-radius: 1.3em; background: var(--ink); color: var(--ivory); font-size: clamp(13px, calc(var(--cw) * .052), 18px); line-height: 1; font-weight: 520; white-space: nowrap; transform-origin: 14% 120%; }
 .bubble b { font-weight: 740; }
 .bubble::after { content: ''; position: absolute; left: 1.2em; top: calc(100% - 3px); width: .95em; height: .8em; background: inherit; clip-path: path('M0 0H15C13 5 8 11 0 12C4 8 4 4 0 0Z'); }
 .wheel li:nth-child(3n + 2) .bubble { background: var(--olive); } .wheel li:nth-child(3n) .bubble { background: var(--ivory); color: var(--red); }
+.wheel button:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
 @media (hover: hover) { .wheel button:hover { transform: translateY(-2.500%); } }
 .wheel__ctl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 26px; padding: 0 var(--gut); }
 .wheel__cap { min-width: min(17.500em, 48vw); text-align: center; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.25; }
