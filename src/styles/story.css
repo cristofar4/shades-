@@ -26,13 +26,14 @@
 @media (max-width: 899px) {
   .view__tints { right: auto; left: 50%; bottom: 3.200vh; translate: -50% 0; }
   .view__hint { left: var(--gut); right: var(--gut); bottom: calc(3.200vh + 70px); max-width: none; text-align: center; margin-inline: auto; max-width: 21em; }
-  .view__words { font-size: min(24vw, 150px); }
-  .view__words span:nth-of-type(1) { top: 12vh; } .view__words span:nth-of-type(2) { top: 62vh; right: auto; left: 14px; } .view__words span:nth-of-type(3) { left: auto; right: 16px; bottom: auto; top: calc(62vh + 20vw); }
+  .view__words { --foot: calc(3.200vh + 128px); font-size: min(24vw, 150px); }      /* the lower words stand on the hint, however tall the screen is */
+  .view__words span:nth-of-type(1) { top: max(78px, 12vh); } .view__words span:nth-of-type(2) { top: auto; bottom: calc(var(--foot) + min(20vw, 126px)); right: auto; left: 14px; } .view__words span:nth-of-type(3) { left: auto; right: 16px; bottom: var(--foot); }
 }
-@media (max-width: 899px) and (min-width: 600px) { .view__words span:nth-of-type(2) { top: 56vh; } .view__words span:nth-of-type(3) { top: calc(56vh + 120px); } }
+@media (max-width: 899px) and (min-width: 600px) { .view__words { --foot: calc(3.200vh + 156px); } }
+@media (max-width: 349px) { .view__words { --foot: calc(3.200vh + 150px); } }
 @media (max-height: 520px) and (min-width: 560px) {
   .view__words { font-size: 27vh; }
-  .view__words span:nth-of-type(1) { left: var(--gut); top: 21vh; } .view__words span:nth-of-type(2) { left: auto; right: var(--gut); top: 45vh; } .view__words span:nth-of-type(3) { left: 9vw; right: auto; top: auto; bottom: 7vh; }
+  .view__words span:nth-of-type(1) { left: var(--gut); top: 21vh; } .view__words span:nth-of-type(2) { left: auto; right: var(--gut); top: 45vh; bottom: auto; } .view__words span:nth-of-type(3) { left: 9vw; right: auto; top: auto; bottom: 7vh; }
   .view__tints { left: auto; right: var(--gut); bottom: 5vh; translate: none; }
   .view__hint { display: none; }
 }
