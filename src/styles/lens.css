@@ -1,0 +1,47 @@
+.lens { --focus: var(--ivory); position: relative; z-index: 2; margin-top: -100svh; color: var(--ivory); pointer-events: none; }
+.lens__pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.lens__in { position: absolute; inset: 0; pointer-events: auto; background: radial-gradient(70% 62% at 62% 48%, #7d0b10 0%, #4a0509 46%, #1c0104 100%); }
+.lens__rim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
+.lens__rim path { fill: #1c0104; stroke: #150b09; }
+.lens__gl { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
+.is-live .lens__gl { opacity: 1; }
+.lens__still { display: none; }
+.lens__head { position: absolute; left: var(--gut); right: var(--gut); top: max(92px, 13vh); bottom: 7vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; pointer-events: none; }
+.lens__head h2 { max-width: 12em; font-size: clamp(42px, min(7.6vw, 12.500vh), 124px); }
+.lens__head p { font-size: clamp(16px, 1.4vw, 20px); opacity: .84; max-width: 26em; }
+.lens__list li { position: absolute; left: calc(var(--gut) + 1vw); bottom: 6vh; width: min(46vw, 640px); visibility: hidden; }
+.lens__list li.on { visibility: visible; }
+.lens__list svg { display: none; }
+.lens__list h3 { font-size: clamp(34px, min(4.6vw, 8vh), 76px); line-height: .94; letter-spacing: -.045em; font-weight: 800; text-wrap: balance; }
+.lens__list p { margin-top: 14px; max-width: 25em; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.38; opacity: .9; }
+.lens__side { position: absolute; left: calc(var(--gut) + 1vw); right: calc(var(--gut) + 1vw); bottom: 9vh; display: flex; justify-content: space-between; align-items: end; gap: 30px; pointer-events: none; }
+.lens__side h3 { font-size: clamp(38px, min(6.4vw, 11vh), 104px); line-height: .92; letter-spacing: -.045em; font-weight: 800; }
+.lens__side p { max-width: 19em; font-size: clamp(16px, 1.35vw, 20px); opacity: .88; }
+.lens__bar { position: absolute; right: calc(var(--gut) + 1vw); bottom: 6vh; display: flex; gap: 2px; padding: 6px; border-radius: 99px; background: rgba(255, 220, 200, .13); box-shadow: inset 0 0 0 1px rgba(255, 226, 206, .16); opacity: 0; }
+.lens__bar button { position: relative; z-index: 1; width: 64px; height: 52px; display: grid; place-items: center; border-radius: 26px; font-size: 19px; transition: color .25s; }
+.lens__bar button[aria-current] { color: #3d0306; }
+.lens__bar i { position: absolute; left: 0; top: 6px; bottom: 6px; border-radius: 26px; background: var(--ivory); opacity: 0; }
+@media (max-width: 899px) {
+  .lens__bar { right: auto; left: 50%; bottom: 4.500vh; translate: -50% 0; }
+  .lens__head { top: 92px; bottom: 9vh; }
+  .lens__list li { left: 22px; right: 22px; width: auto; bottom: calc(5vh + 84px); }
+  .lens__list h3 { font-size: clamp(32px, 9vw, 54px); }
+  .lens__list p { margin-top: 10px; max-width: 24em; }
+  .lens__side { flex-direction: column; align-items: start; gap: 14px; left: 22px; right: 22px; }
+  .lens__bar button { width: min(54px, 14vw); height: 48px; }
+}
+
+/* no motion, no WebGL: a still of the same thing and the list in plain sight */
+.lens.is-still { margin-top: 0; background: #4a0509; }
+.is-still .lens__pin { position: relative; height: auto; overflow: visible; }
+.is-still .lens__in { position: relative; padding: 110px var(--gut) clamp(130px, 19vw, 280px); background: radial-gradient(80% 50% at 60% 30%, #7d0b10, #4a0509 60%, #2a0205); }
+.is-still .lens__gl, .is-still .lens__bar { display: none; }
+.is-still .lens__still, .is-flat .lens__still { display: block; width: min(1100px, 100% + var(--gut)); height: auto; margin: 34px 0 34px calc(var(--gut) * -1); }
+.is-still .lens__head, .is-still .lens__side { position: static; display: block; text-align: left; }
+.is-still .lens__head p { display: none; }
+.is-still .lens__list { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(250px, 30%), 1fr)); gap: 40px 34px; margin: 34px 0 80px; }
+.is-still .lens__list li { position: static; width: auto; visibility: visible; }
+.is-still .lens__list svg { display: block; font-size: 24px; margin-bottom: 12px; }
+.is-still .lens__list h3 { font-size: 27px; }
+.is-still .lens__side p { margin-top: 14px; }
+.is-flat .lens__still { position: absolute; left: 0; top: 50%; width: min(1100px, 100%); margin: 0; transform: translateY(-50%); }

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tinto shades</title>
+  <meta name="claude:search" content="An online shop for sunglasses, laid out as one long landing page. Visitors swap the people and lens tints in the opening collage, scroll into a 3D lens that comes apart, filter twelve frames, drag a pair of shades over a blurred photo, find a frame for their face shape with clay characters, and fill a bag that opens like a glasses case. Warm brown, deep red and cream panels that melt into each other.">
+  <meta name="description" content="Sunglasses in twelve shapes and six tints. Every frame is named after something that throws a shadow.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a1c1a">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="./img/look-leo.webp" type="image/webp">
+</head>
+<body>
+<a class="skip" href="#shop">Skip to the shop</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5.5l6.5 6.5-6.5 6.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M5.5 13l6.5 6.5 6.5-6.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.8l4.6 4.7L19.5 7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path class="fill" d="M12 20.6C5.2 15.9 2.4 12.6 2.4 8.9A5.3 5.3 0 0 1 7.8 3.5c1.7 0 3.2.8 4.2 2.2 1-1.4 2.5-2.2 4.2-2.2a5.3 5.3 0 0 1 5.4 5.4c0 3.7-2.8 7-9.6 11.7z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path class="fill" d="M12 2.2a1.6 1.6 0 0 1 1.6 1.6v.5a6.4 6.4 0 0 1 4.8 6.2v3.9l1.7 2.4c.5.7 0 1.6-.8 1.6H4.700c-.8 0-1.300-.9-.8-1.600l1.700-2.400v-3.900a6.400 6.400 0 0 1 4.800-6.200v-.500A1.600 1.600 0 0 1 12 2.200z"/><path class="fill clap" d="M9.200 19.600h5.600a2.800 2.800 0 0 1-5.600 0z"/></symbol>
+    <symbol id="i-shades" viewBox="0 0 32 24"><path class="fill" d="M1.500 6.600h29v2.600l-1.400.8c-.2 4.900-2.300 7.900-6.600 7.900-3.900 0-5.800-2.500-6-6.300h-1c-.2 3.800-2.100 6.300-6 6.300-4.300 0-6.400-3-6.600-7.900l-1.400-.8z"/></symbol>
+    <symbol id="i-case" viewBox="0 0 32 24"><path class="fill" d="M8 4.500h16a6 6 0 0 1 5.900 5H2.100A6 6 0 0 1 8 4.500zM2 11.500h28v2a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6z"/></symbol>
+    <symbol id="i-cloth" viewBox="0 0 24 24"><path d="M4.500 5.500c3 1.500 5-1.500 7.500 0s4.500-1.500 7.500 0v13c-3-1.500-5 1.500-7.500 0s-4.500 1.500-7.500 0z"/><path d="M9 10.500l5 4"/></symbol>
+    <symbol id="i-shell" viewBox="0 0 24 24"><path d="M12 3l7.500 3v5.500c0 4.700-3 7.900-7.500 9.500-4.500-1.600-7.500-4.800-7.500-9.500V6z"/></symbol>
+    <symbol id="i-dropl" viewBox="0 0 24 24"><path d="M12 3.200c3.800 4.500 6 7.700 6 10.800a6 6 0 0 1-12 0c0-3.100 2.200-6.300 6-10.800z"/></symbol>
+    <symbol id="i-tint" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path class="fill" d="M12 3.500a8.500 8.500 0 0 1 0 17z"/></symbol>
+    <symbol id="i-polar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M7.500 5.500v13M12 3.700v16.600M16.500 5.500v13"/></symbol>
+    <symbol id="i-uv" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.800"/><path d="M12 2.800v2.700M12 18.500v2.700M2.800 12h2.700M18.500 12h2.700M5.500 5.500l1.900 1.900M16.600 16.600l1.900 1.900M18.500 5.500l-1.900 1.900M7.400 16.600l-1.900 1.900"/></symbol>
+    <symbol id="i-mirror" viewBox="0 0 24 24"><path d="M12 3.500v17"/><path d="M9 7.500L4 17h5zM15 7.500L20 17h-5z"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav__rig">
+    <svg class="nav__art" aria-hidden="true">
+      <defs>
+        <clipPath id="n-clip-l"><path id="n-cl"/></clipPath>
+        <clipPath id="n-clip-r"><path id="n-cr"/></clipPath>
+        <clipPath id="n-clip-d"><use href="#n-cl"/><use href="#n-cr"/><path id="n-ct"/></clipPath>
+        <linearGradient id="n-gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity=".03"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></linearGradient>
+      </defs>
+      <g class="n-glass"><path id="n-gl"/><path id="n-gr"/></g>
+      <g class="n-sheen"><use href="#n-gl"/><use href="#n-gr"/></g>
+      <g clip-path="url(#n-clip-l)"><rect class="n-glint" x="-18" y="-20" width="36" height="160"/></g>
+      <g clip-path="url(#n-clip-r)"><rect class="n-glint" x="-18" y="-20" width="36" height="160"/></g>
+      <g clip-path="url(#n-clip-d)"><g id="n-eyes" style="visibility:hidden">
+        <g class="n-eye"><g class="n-lid"><ellipse rx="86" ry="62"/><circle class="n-pupil" cx="10" cy="0" r="30"/></g></g>
+        <g class="n-eye"><g class="n-lid"><ellipse rx="86" ry="62"/><circle class="n-pupil" cx="-10" cy="0" r="30"/></g></g>
+      </g></g>
+      <path id="n-frame" fill-rule="evenodd"/>
+      <path id="n-shine"/>
+      <path id="n-tube"/>
+      <circle class="n-riv" r="2"/><circle class="n-riv" r="2"/><circle class="n-riv" r="2"/><circle class="n-riv" r="2"/>
+      <g clip-path="url(#n-clip-d)"><path id="n-drop"/></g>
+    </svg>
+    <a class="nav__logo" href="#top" aria-label="Tinto, back to top">TINTO</a>
+    <nav aria-label="Main">
+      <ul class="nav__lens nav__lens--l"><li><a href="#lens">Lens</a></li><li><a href="#shop">Shop</a></li><li><a href="#view">View</a></li></ul>
+      <ul class="nav__lens nav__lens--r"><li><a href="#worn">Worn</a></li><li><a href="#crew">Crew</a></li><li><a href="#case">Case</a></li></ul>
+    </nav>
+    <button class="nav__menu" type="button" aria-expanded="false">Menu</button>
+    <button class="nav__shade" type="button" aria-pressed="false"><span>Shades</span><i aria-hidden="true"></i></button>
+    <button class="nav__bag" type="button" aria-label="Open bag, 0 pairs"><span>Bag</span><b>0</b></button>
+  </div>
+  <div class="nav__word" aria-hidden="true"><span></span></div>
+</header>
+
+<main>
+  <div class="into">
+    <!-- hero: the melted collage -->
+    <section class="hero" id="top" aria-label="Tinto">
+      <div class="stage" id="stage">
+        <svg class="stage__art" aria-hidden="true"><path data-shape="brown"/><path data-shape="strip"/><path data-shape="red"/><path data-shape="card"/></svg>
+
+        <i class="m b1" data-m="brown"></i><i class="m b2" data-m="brown"></i><i class="m b3" data-m="brown"></i>
+        <i class="m st" data-m="strip"></i>
+        <i class="m r1" data-m="red"></i><i class="m r2" data-m="red"></i><i class="m r3" data-m="red"></i><i class="m r4" data-m="red"></i>
+        <i class="m c1" data-m="card"></i><i class="m c2" data-m="card"></i>
+        <i class="m ph1" data-m="photo"></i><i class="m ph2" data-m="photo"></i>
+
+        <p class="print" aria-hidden="true"><span class="js-print">Overhang 52□18 145</span></p>
+
+        <div class="photo" id="photo"><div class="photo__wall"></div><div class="photo__tint"></div></div>
+
+        <h1 class="title"><span class="ln"><span>Stay low,</span></span> <span class="ln"><i>shades on.</i></span></h1>
+        <a class="pill pill--ink cta" href="#shop" data-go>Shop shades <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="pill pill--olive fit" href="#crew" data-go><i>Find my fit</i></a>
+        <button class="tag" type="button" data-quick="overhang"><b class="js-name">Overhang</b> <span class="js-price">$168</span></button>
+
+        <div class="who" id="who"></div>
+
+        <button class="heart" type="button" aria-pressed="false" aria-label="Like this look"><svg class="ic"><use href="#i-heart"/></svg></button>
+
+        <button class="shadebtn" type="button" aria-pressed="false" aria-label="Wear the tint across the whole page"><svg class="ic ic--w"><use href="#i-shades"/></svg></button>
+
+        <fieldset class="tints" id="tints"><legend>Pick a <br>tint</legend><div class="tints__row"></div></fieldset>
+
+        <button class="sound" type="button" aria-pressed="false">
+          <svg class="sound__neck" aria-hidden="true"><path/></svg>
+          <span class="sound__txt">Turn the sound on!</span>
+          <span class="sound__bell"><svg class="ic"><use href="#i-bell"/></svg></span>
+        </button>
+
+        <div class="friends" role="group" aria-labelledby="fr-t"><h2 id="fr-t">Close friends</h2><ul></ul></div>
+
+        <a class="through" href="#lens" data-go aria-label="Look through the lens"><span class="through__o"><svg class="ic"><use href="#i-down"/></svg></span><span class="through__v"><b>Look through</b></span></a>
+
+        <p class="quote"><span class="js-quote">The sun was loud, so we turned it down.</span></p>
+
+        <dl class="stats"><div><dd>12</dd><dt>shapes</dt></div><div><dd>6</dd><dt>tints</dt></div></dl>
+        <button class="tray" type="button"><svg class="ic ic--w"><use href="#i-case"/></svg><span>bag</span></button>
+
+        <a class="handle" href="#case" data-go><i>A case with every pair</i></a>
+
+        <article class="now">
+          <span class="now__tag"><i>On <span class="js-who">Leo</span></i></span>
+          <h3 class="js-name">Overhang</h3><p><i class="js-kind">Flat-top round</i></p>
+          <button class="now__img" type="button" data-quick="overhang" aria-label="See the Overhang"><img class="js-img" src="./img/p-overhang.webp" alt=""></button>
+          <button class="now__add" type="button" data-add="overhang" aria-label="Add the Overhang to your bag"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </article>
+      </div>
+    </section>
+
+    <!-- through the lens: the 3D take-apart -->
+    <section class="lens" id="lens" data-land="1.12">
+      <div class="lens__pin">
+        <div class="lens__in">
+          <canvas class="lens__gl" aria-hidden="true"></canvas>
+          <img class="lens__still" src="./img/still.webp" alt="A black frame with six thin sheets of lens floating out of one eye" loading="lazy" width="1250" height="630">
+          <div class="lens__head"><h2>Six layers between you and <i>noon.</i></h2><p>Keep scrolling. The lens comes apart, one thin sheet at a time.</p></div>
+          <ol class="lens__list">
+            <li><svg class="ic"><use href="#i-shell"/></svg><h3>Hard coat</h3><p>Shrugs off keys, sand and the bottom of your bag.</p></li>
+            <li><svg class="ic"><use href="#i-dropl"/></svg><h3>Oil-repellent film</h3><p>Thumbprints slide off with the hem of a T-shirt.</p></li>
+            <li><svg class="ic"><use href="#i-tint"/></svg><h3>Tint</h3><p>The colour you picked, dyed right through instead of sprayed on.</p></li>
+            <li><svg class="ic"><use href="#i-polar"/></svg><h3>Polarising film</h3><p>Takes the white glare off water, wet roads and car bonnets.</p></li>
+            <li><svg class="ic"><use href="#i-uv"/></svg><h3>UV400 core</h3><p>Stops UVA and UVB before they reach your eyes.</p></li>
+            <li><svg class="ic"><use href="#i-mirror"/></svg><h3>Anti-reflective back</h3><p>So you never catch your own eyeball looking back at you.</p></li>
+          </ol>
+          <div class="lens__side"><h3>Steel hinge, <br>spring inside.</h3><p>Opens flat, shuts with a click, and forgives being sat on. Once.</p></div>
+          <div class="lens__bar" role="group" aria-label="Jump to a layer"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- shop -->
+  <section class="shop" id="shop" data-pour="0">
+    <header class="shop__head">
+      <h2>Twelve places to <i>find shade.</i></h2>
+      <p>Every frame is named after something that throws a shadow. Case and cloth included.</p>
+    </header>
+    <div class="filters" role="group" aria-label="Filter frames"></div>
+    <ul class="grid" id="grid"></ul>
+  </section>
+
+  <!-- drag the shades -->
+  <section class="view" id="view" data-pour="1" data-mirror=".view__soft" data-land=".45">
+    <div class="view__stage">
+      <img class="view__soft" src="./img/view-soft.webp" alt="" loading="lazy">
+      <div class="view__sharp"><img src="./img/view.webp" alt="A woman in round shades crouches on a white ramp under a clear blue sky" loading="lazy"><div class="view__tint"></div></div>
+      <h2 class="view__words"><span>Take</span> <span>another</span> <span>look.</span></h2>
+      <div class="view__frame" tabindex="0" role="group" aria-label="A pair of shades. Drag them, or use the arrow keys, to see the photo in focus."><img src="./img/frame.webp" alt="" draggable="false" loading="lazy"></div>
+      <p class="view__hint">Move the shades around. Everything outside them is what squinting looks like.</p>
+      <div class="view__tints" role="group" aria-label="Lens tint"></div>
+    </div>
+  </section>
+
+  <!-- wheel of real people -->
+  <section class="worn" id="worn" data-pour="2">
+    <header><h2>Seen in <i>broad daylight.</i></h2></header>
+    <div class="wheel" id="wheel" role="group" aria-label="Photos of people wearing the frames"><ul></ul></div>
+    <div class="wheel__ctl"><button type="button" class="round" data-step="-1" aria-label="Previous photo"><svg class="ic"><use href="#i-left"/></svg></button><p class="wheel__cap" aria-live="polite"></p><button type="button" class="round" data-step="1" aria-label="Next photo"><svg class="ic"><use href="#i-right"/></svg></button></div>
+  </section>
+
+  <!-- clay crew: face shapes -->
+  <section class="crew" id="crew" data-pour="3">
+    <header class="crew__head">
+      <h2>What shape is <i>your face?</i></h2>
+      <p>Flip a switch. The rule is simple: wear the shape you are not.</p>
+      <button class="pill pill--ink all" type="button" aria-pressed="false"><span>Shades on, everyone</span></button>
+    </header>
+    <div class="crew__stage" id="crew-stage">
+      <svg class="crew__art" aria-hidden="true"><path data-shape="sage"/><path data-shape="lilac"/></svg>
+    </div>
+  </section>
+
+  <!-- case -->
+  <section class="case" id="case" data-pour="4" data-land=".5">
+    <div class="case__pin">
+      <h2>Every pair sleeps in <i>one of these.</i></h2>
+      <canvas class="case__cv" width="960" height="730" role="img" aria-label="A blue Tinto case opening to show a folded pair of black shades"></canvas>
+      <img class="case__loose l1" src="./img/loose-palm.webp" alt="" loading="lazy"><img class="case__loose l2" src="./img/loose-curtain.webp" alt="" loading="lazy"><img class="case__loose l3" src="./img/loose-canopy.webp" alt="" loading="lazy">
+      <p class="case__txt">Hard shell, soft inside, shuts itself. It comes free in the box, along with a cloth you will lose by Tuesday.</p>
+    </div>
+  </section>
+
+  <footer class="foot" data-pour="5">
+    <div class="foot__in">
+      <form class="join" id="join" novalidate>
+        <label for="mail">One email when new frames land. <i>None when they don't.</i></label>
+        <div class="join__row"><input id="mail" name="email" type="email" autocomplete="email" placeholder="you@somewhere.sunny" required><button class="pill pill--ivory" type="submit">Tell me <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+        <p class="join__msg" role="status"></p>
+      </form>
+      <nav class="foot__nav" aria-label="Footer"><a href="#lens" data-go>Lens</a><a href="#shop" data-go>Shop</a><a href="#view" data-go>View</a><a href="#worn" data-go>Worn</a><a href="#crew" data-go>Crew</a><a href="#case" data-go>Case</a></nav>
+    </div>
+    <p class="foot__big" aria-hidden="true"><span>T</span><span>I</span><span>N</span><span>T</span><span>O</span></p>
+    <p class="foot__small">Tinto is a demo shop, so nothing here ships. Photographs from Unsplash. The clay crew, the case and the 3D frame were made for this page.</p>
+  </footer>
+</main>
+
+<div class="wash" aria-hidden="true"></div>
+
+<!-- quick look -->
+<dialog class="quick" id="quick" aria-labelledby="q-name">
+  <div class="quick__in">
+    <p class="quick__word" aria-hidden="true"><span></span></p>
+    <div class="quick__pic"><img alt=""></div>
+    <div class="quick__card">
+      <div class="quick__mini"><img alt=""></div>
+      <p class="quick__price"></p><h2 id="q-name"></h2><p class="quick__kind"></p><p class="quick__blurb"></p>
+      <button class="pill pill--ink quick__add" type="button">Add to bag</button>
+    </div>
+    <div class="quick__nav"><button class="round" type="button" data-q="-1" aria-label="Previous frame"><svg class="ic"><use href="#i-left"/></svg></button><button class="round" type="button" data-q="1" aria-label="Next frame"><svg class="ic"><use href="#i-right"/></svg></button></div>
+    <button class="round quick__x" type="button" aria-label="Close"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+</dialog>
+
+<!-- bag: it opens like the case -->
+<dialog class="bag" id="bag" aria-labelledby="bag-t">
+  <div class="bag__in">
+    <button class="round bag__x" type="button" aria-label="Close bag"><svg class="ic"><use href="#i-x"/></svg></button>
+    <canvas class="bag__cv" width="960" height="730" aria-hidden="true"></canvas>
+    <h2 id="bag-t">In the case</h2>
+    <ul class="bag__list"></ul>
+    <div class="bag__none"><img src="./img/ghost.webp" alt="Someone under a white bed sheet, wearing sunglasses" loading="lazy"><p>Nothing in here but a ghost.</p><a class="pill pill--ivory" href="#shop" data-go>Find some shade</a></div>
+    <div class="bag__sum"><p><span>Subtotal</span><b></b></p><button class="pill pill--ivory bag__pay" type="button">Check out</button><p class="bag__msg" role="status"></p></div>
+  </div>
+</dialog>
+<p class="toast" role="status" aria-live="polite"></p>
+
+<noscript><style>.nav,.wash{display:none}</style><p style="padding:24px">Tinto needs JavaScript for its shop, bag and moving parts. Please switch it on and reload.</p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
